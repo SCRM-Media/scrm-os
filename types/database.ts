@@ -24,6 +24,8 @@ export type ContentRepeatFrequency = '1w' | '2w' | '3w' | '4w'
 export type LeadType = 'Lead Form' | 'Landing Page'
 export type PlanningMeetingStatus = 'Scheduled' | 'Completed' | 'Cancelled'
 export type AuditAction = 'create' | 'update' | 'delete'
+export type HandbookSection = 'team' | 'manager'
+export type HandbookArticleStatus = 'draft' | 'published'
 
 export type Database = {
   public: {
@@ -34,6 +36,7 @@ export type Database = {
           email: string
           display_name: string | null
           role: UserRole
+          impersonating_role: UserRole | null
           employee_id: string | null
           is_active: boolean
           created_at: string
@@ -44,6 +47,7 @@ export type Database = {
           email: string
           display_name?: string | null
           role?: UserRole
+          impersonating_role?: UserRole | null
           employee_id?: string | null
           is_active?: boolean
           created_at?: string
@@ -54,6 +58,7 @@ export type Database = {
           email?: string
           display_name?: string | null
           role?: UserRole
+          impersonating_role?: UserRole | null
           employee_id?: string | null
           is_active?: boolean
           updated_at?: string
@@ -761,6 +766,117 @@ export type Database = {
         Update: never
         Relationships: []
       }
+      handbook_category: {
+        Row: {
+          id: string
+          section: HandbookSection
+          name: string
+          slug: string
+          description: string | null
+          icon: string | null
+          sort_order: number
+          is_archived: boolean
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          section: HandbookSection
+          name: string
+          slug: string
+          description?: string | null
+          icon?: string | null
+          sort_order?: number
+          is_archived?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          section?: HandbookSection
+          name?: string
+          slug?: string
+          description?: string | null
+          icon?: string | null
+          sort_order?: number
+          is_archived?: boolean
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      handbook_article: {
+        Row: {
+          id: string
+          category_id: string
+          title: string
+          slug: string
+          summary: string | null
+          body: string | null
+          status: HandbookArticleStatus
+          sort_order: number
+          is_archived: boolean
+          created_at: string
+          updated_at: string
+          created_by: string | null
+          updated_by: string | null
+        }
+        Insert: {
+          id?: string
+          category_id: string
+          title: string
+          slug: string
+          summary?: string | null
+          body?: string | null
+          status?: HandbookArticleStatus
+          sort_order?: number
+          is_archived?: boolean
+          created_at?: string
+          updated_at?: string
+          created_by?: string | null
+          updated_by?: string | null
+        }
+        Update: {
+          category_id?: string
+          title?: string
+          slug?: string
+          summary?: string | null
+          body?: string | null
+          status?: HandbookArticleStatus
+          sort_order?: number
+          is_archived?: boolean
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [{ foreignKeyName: 'handbook_article_category_id_fkey'; columns: ['category_id']; referencedRelation: 'handbook_category'; referencedColumns: ['id'] }]
+      }
+      handbook_attachment: {
+        Row: {
+          id: string
+          article_id: string
+          file_name: string
+          storage_path: string
+          mime_type: string | null
+          size_bytes: number | null
+          sort_order: number
+          created_at: string
+          uploaded_by: string | null
+        }
+        Insert: {
+          id?: string
+          article_id: string
+          file_name: string
+          storage_path: string
+          mime_type?: string | null
+          size_bytes?: number | null
+          sort_order?: number
+          created_at?: string
+          uploaded_by?: string | null
+        }
+        Update: {
+          file_name?: string
+          sort_order?: number
+        }
+        Relationships: [{ foreignKeyName: 'handbook_attachment_article_id_fkey'; columns: ['article_id']; referencedRelation: 'handbook_article'; referencedColumns: ['id'] }]
+      }
     }
     Views: {
       [_ in never]: never
@@ -769,6 +885,18 @@ export type Database = {
       current_user_role: {
         Args: Record<PropertyKey, never>
         Returns: UserRole
+      }
+      effective_user_role: {
+        Args: Record<PropertyKey, never>
+        Returns: UserRole
+      }
+      can_read_manager_handbook: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
+      can_edit_handbook: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
       }
       is_admin_or_manager: {
         Args: Record<PropertyKey, never>
@@ -797,6 +925,8 @@ export type Database = {
       lead_type: 'Lead Form' | 'Landing Page'
       planning_meeting_status: 'Scheduled' | 'Completed' | 'Cancelled'
       audit_action: 'create' | 'update' | 'delete'
+      handbook_section: 'team' | 'manager'
+      handbook_article_status: 'draft' | 'published'
     }
     CompositeTypes: {
       [_ in never]: never
@@ -821,3 +951,6 @@ export type ContentItemComment = Database['public']['Tables']['content_item_comm
 export type ContentTypeExample = Database['public']['Tables']['content_type_examples']['Row']
 export type InventorySession = Database['public']['Tables']['inventory_sessions']['Row']
 export type AuditLog = Database['public']['Tables']['audit_log']['Row']
+export type HandbookCategory = Database['public']['Tables']['handbook_category']['Row']
+export type HandbookArticle = Database['public']['Tables']['handbook_article']['Row']
+export type HandbookAttachment = Database['public']['Tables']['handbook_attachment']['Row']

@@ -10,6 +10,7 @@ import {
   ClipboardList,
   Package,
   Video,
+  BookOpen,
   LogOut,
 } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
@@ -23,6 +24,7 @@ const navItems = [
   { href: '/onboarding', label: 'Onboarding', icon: ClipboardList },
   { href: '/employees', label: 'Employees', icon: Users },
   { href: '/packages', label: 'Packages', icon: Package },
+  { href: '/handbook', label: 'Handbook', icon: BookOpen },
 ]
 
 export default function Sidebar() {

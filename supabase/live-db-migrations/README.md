@@ -17,7 +17,13 @@ name.
 |---|---|
 | `standardise_inventory_deliverable_names.sql` | No — pending |
 | `backfill_inventory_deliverable_cars_per_hour.sql` | No — pending |
+| `restructure_handbook_sections.sql` | No — pending |
 
-Neither has been applied. The SCRM_OS MCP connection is currently in **read-only
+None have been applied. The SCRM_OS MCP connection is currently in **read-only
 mode**, so `apply_migration` is rejected; these were authored and verified against
 live reads but must be applied from a session with write access.
+
+`restructure_handbook_sections.sql` is the live-database counterpart to
+`supabase/migrations/002_handbook.sql`. The rebuild app gets a clean handbook
+built from scratch; the live database has 10 real articles that need migrating
+into the same two-section shape instead.

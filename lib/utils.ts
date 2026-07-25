@@ -22,6 +22,27 @@ export function formatDuration(minutes: number): string {
   return m === 0 ? `${h}h` : `${h}h ${m}m`
 }
 
+export function formatFileSize(bytes: number | null | undefined): string {
+  if (bytes == null) return '—'
+  if (bytes < 1024) return `${bytes} B`
+  const units = ['KB', 'MB', 'GB']
+  let value = bytes / 1024
+  let unit = 0
+  while (value >= 1024 && unit < units.length - 1) {
+    value /= 1024
+    unit++
+  }
+  return `${value < 10 ? value.toFixed(1) : Math.round(value)} ${units[unit]}`
+}
+
+/** Short, human label for the file-type chip on an attachment row. */
+export function fileKindLabel(fileName: string, mimeType?: string | null): string {
+  const ext = fileName.split('.').pop()?.toUpperCase()
+  if (ext && ext.length <= 4 && ext !== fileName.toUpperCase()) return ext
+  if (mimeType?.startsWith('image/')) return 'IMAGE'
+  return 'FILE'
+}
+
 export function getInitials(name: string): string {
   return name
     .split(' ')
